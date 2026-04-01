@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOP with C++ — Full Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d14;
+  --bg2: #13131f;
+  --bg3: #1a1a2e;
+  --accent: #7c6af7;
+  --accent2: #4fd1c5;
+  --accent3: #f6ad55;
+  --text: #e8e8f0;
+  --text2: #9999bb;
+  --border: #2a2a40;
+  --code-bg: #111120;
+  --green: #68d391;
+  --red: #fc8181;
+  --yellow: #f6e05e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0;
+  width: 260px;
+  height: 100vh;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 100;
+  padding: 1.5rem 0;
+}
+.sidebar-logo {
+  padding: 0 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+.sidebar-logo h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.2;
+}
+.sidebar-logo p { font-size: 0.75rem; color: var(--text2); margin-top: 0.3rem; }
+.nav-section { padding: 0.5rem 1.5rem; }
+.nav-section-title {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text2);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+.nav-link {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  transition: all 0.15s;
+  margin-bottom: 0.1rem;
+}
+.nav-link:hover { background: var(--bg3); color: var(--text); }
+.nav-link.active { background: rgba(124,106,247,0.15); color: var(--accent); }
+
+/* MAIN */
+.main {
+  margin-left: 260px;
+  padding: 3rem 4rem;
+  max-width: 1100px;
+}
+
+/* HERO */
+.hero {
+  padding: 4rem 0 3rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(124,106,247,0.15);
+  color: var(--accent);
+  font-size: 0.75rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p { color: var(--text2); font-size: 1.05rem; max-width: 600px; }
+
+/* SECTIONS */
+.section { margin-bottom: 4rem; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: rgba(124,106,247,0.1);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+}
+.section-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+/* CARDS */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--accent); }
+.card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+.card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+.card p { font-size: 0.875rem; color: var(--text2); line-height: 1.6; }
+
+/* CODE BLOCKS */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 1.25rem 0;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--border);
+}
+.code-title { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text2); }
+.code-dots { display: flex; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.r { background: #ff5f57; }
+.dot.y { background: #febc2e; }
+.dot.g { background: #28c840; }
+pre {
+  padding: 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.825rem;
+  line-height: 1.7;
+  overflow-x: auto;
+  color: var(--text);
+}
+.kw { color: #c084fc; }
+.fn { color: #60a5fa; }
+.str { color: #86efac; }
+.cm { color: #4b5563; font-style: italic; }
+.num { color: #f6ad55; }
+.type { color: #67e8f9; }
+.op { color: #f472b6; }
+
+/* EXPLANATION BLOCK */
+.explanation {
+  background: rgba(124,106,247,0.06);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.explanation strong { color: var(--accent); }
+
+/* TABLE */
+.ref-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.875rem; }
+.ref-table th {
+  background: var(--bg3);
+  color: var(--accent);
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.ref-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: top; }
+.ref-table tr:last-child td { border-bottom: none; }
+.ref-table td:first-child { color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+.ref-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* BADGE */
+.badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  margin: 0 2px;
+}
+.badge.green { background: rgba(104,211,145,0.15); color: var(--green); }
+.badge.red { background: rgba(252,129,129,0.15); color: var(--red); }
+.badge.yellow { background: rgba(246,224,94,0.15); color: var(--yellow); }
+.badge.blue { background: rgba(79,209,197,0.15); color: var(--accent2); }
+.badge.purple { background: rgba(124,106,247,0.15); color: var(--accent); }
+
+/* SUB SECTION */
+.subsection { margin: 2rem 0; }
+.subsection h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--accent2);
+}
+
+/* MEMORY DIAGRAM */
+.memory-diagram {
+  display: grid;
+  grid-template-rows: auto;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  margin: 1rem 0;
+}
+.mem-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 180px;
+  align-items: center;
+}
+.mem-name { padding: 0.9rem 1rem; font-weight: 600; text-align: center; }
+.mem-content { padding: 0.9rem 1rem; color: var(--text2); border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+.mem-who { padding: 0.9rem 1rem; font-size: 0.75rem; color: var(--text2); text-align: center; }
+.mem-heap { background: rgba(104,211,145,0.08); }
+.mem-heap .mem-name { color: var(--green); }
+.mem-stack { background: rgba(124,106,247,0.08); }
+.mem-stack .mem-name { color: var(--accent); }
+.mem-global { background: rgba(246,173,85,0.08); }
+.mem-global .mem-name { color: var(--accent3); }
+.mem-code { background: rgba(79,209,197,0.08); }
+.mem-code .mem-name { color: var(--accent2); }
+.mem-header { background: var(--bg3); }
+.mem-header .mem-name, .mem-header .mem-content, .mem-header .mem-who {
+  color: var(--text2); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+/* DIFF BLOCK */
+.diff { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+.diff-block { background: var(--code-bg); border-radius: 8px; overflow: hidden; }
+.diff-header { padding: 0.6rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+.diff-header.good { background: rgba(104,211,145,0.1); color: var(--green); }
+.diff-header.bad { background: rgba(252,129,129,0.1); color: var(--red); }
+.diff-block pre { font-size: 0.78rem; padding: 1rem; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 2rem; }
+  .diff { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h1>OOP with C++</h1>
+    <p>Computer Programming II</p>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Lecture 1</div>
+    <a href="#oop-concepts" class="nav-link">OOP Concepts</a>
+    <a href="#procedural" class="nav-link">Procedural vs OOP</a>
+    <a href="#class-basics" class="nav-link">Class Basics</a>
+    <a href="#uml" class="nav-link">UML Diagrams</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Day 1</div>
+    <a href="#getset" class="nav-link">Getter & Setter</a>
+    <a href="#encapsulation" class="nav-link">Encapsulation</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Day 2</div>
+    <a href="#constructor" class="nav-link">Constructor</a>
+    <a href="#initializer" class="nav-link">Initializer List</a>
+    <a href="#inline" class="nav-link">Inline Functions</a>
+    <a href="#memory-objects" class="nav-link">Object Memory</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Day 3</div>
+    <a href="#this" class="nav-link">this Pointer</a>
+    <a href="#pointers" class="nav-link">Pointers</a>
+    <a href="#pointer-functions" class="nav-link">Pointers in Functions</a>
+    <a href="#overloading" class="nav-link">Function Overloading</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Memory Layout</div>
+    <a href="#memory-layout" class="nav-link">Memory Regions</a>
+    <a href="#variable-types" class="nav-link">Variable Types</a>
+    <a href="#stack-overflow" class="nav-link">Stack Overflow</a>
+    <a href="#static-global" class="nav-link">Static vs Global</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Day 4</div>
+    <a href="#destructor" class="nav-link">Destructor</a>
+    <a href="#static-const" class="nav-link">Static Const</a>
+    <a href="#dynamic-array" class="nav-link">Dynamic Array</a>
+    <a href="#header-guard" class="nav-link">Header Guard</a>
+    <a href="#default-params" class="nav-link">Default Parameters</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Student Class</div>
+    <a href="#student-v1" class="nav-link">Version 1 (Fixed)</a>
+    <a href="#student-v2" class="nav-link">Version 2 (Dynamic)</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">// Computer Programming II</div>
+    <h1>OOP with C++<br>Full Reference</h1>
+    <p>Complete notes covering OOP concepts, classes, pointers, memory management, constructors, destructors, and more.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- LECTURE 1 -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section" id="oop-concepts">
+    <div class="section-header">
+      <span class="section-number">Lecture 1</span>
+      <h2>OOP Concepts</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Principle 1</div>
+        <h3>Encapsulation</h3>
+        <p>Combining data and code into a single object called a class. When an object only exposes selected information.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Principle 2</div>
+        <h3>Abstraction</h3>
+        <p>Hides complex details to reduce complexity. You use the function without knowing how it works internally.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Principle 3</div>
+        <h3>Inheritance</h3>
+        <p>Entities can inherit attributes and functions from other entities. A class can extend another class.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Principle 4</div>
+        <h3>Polymorphism</h3>
+        <p>Ability to take more than one form. The behaviour depends upon the type of data used in the operation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="procedural">
+    <div class="section-header">
+      <span class="section-number">Lecture 1</span>
+      <h2>Procedural vs OOP</h2>
+    </div>
+    <div class="diff">
+      <div class="diff-block">
+        <div class="diff-header bad">Procedural Programming</div>
+        <pre><span class="cm">// All code in one place</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  Statement1;
+  Statement2;
+  <span class="cm">// ... 16 statements</span>
+  Statement16;
+}
+<span class="cm">// Data is GLOBAL
+// Hard to maintain</span></pre>
+      </div>
+      <div class="diff-block">
+        <div class="diff-header good">OOP Programming</div>
+        <pre><span class="kw">class</span> <span class="type">Student</span> {
+  <span class="kw">private:</span>
+    <span class="cm">// data hidden</span>
+  <span class="kw">public:</span>
+    <span class="cm">// functions exposed</span>
+};
+<span class="cm">// Data is ENCAPSULATED
+// Easy to maintain</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="class-basics">
+    <div class="section-header">
+      <span class="section-number">Lecture 1</span>
+      <h2>Class Basics</h2>
+    </div>
+    <div class="explanation">
+      A <strong>class</strong> is a blueprint that objects may be created from. A class definition begins with the keyword <strong>class</strong> and must end with a semicolon <strong>;</strong>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">class_syntax.cpp</span></div>
+<pre><span class="kw">class</span> <span class="type">ClassName</span> {
+  <span class="kw">private:</span>
+    <span class="cm">// data members (attributes) — hidden from outside</span>
+    <span class="type">int</span> id;
+    <span class="type">string</span> name;
+
+  <span class="kw">public:</span>
+    <span class="cm">// member functions (methods) — accessible from outside</span>
+    <span class="kw">void</span> <span class="fn">setId</span>(<span class="type">int</span> x)  { id = x;     }
+    <span class="type">int</span>  <span class="fn">getId</span>()       { <span class="kw">return</span> id;   }
+}; <span class="cm">// ← semicolon is REQUIRED</span></pre>
+    </div>
+    <table class="ref-table">
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td>class</td><td>Keyword used to define a class</td></tr>
+      <tr><td>object</td><td>Instance of a class — has its own memory</td></tr>
+      <tr><td>instantiation</td><td>Defining a class object e.g. <code>Student s1;</code></td></tr>
+      <tr><td>attributes</td><td>Data stored in an object (also: properties, data members)</td></tr>
+      <tr><td>member functions</td><td>Functions defined inside a class (also: methods, behaviors)</td></tr>
+      <tr><td>public</td><td>Member can be accessed outside the class directly</td></tr>
+      <tr><td>private</td><td>Member accessible only to member functions of the class. Default if not specified.</td></tr>
+      <tr><td>. (dot)</td><td>Accesses class members through an object</td></tr>
+      <tr><td>-> (arrow)</td><td>Accesses class members through a pointer</td></tr>
+    </table>
+
+    <div class="subsection">
+      <h3>Identifier Rules in C++</h3>
+      <div class="explanation">
+        1. Contains (a-z, A-Z), digits (0-9) and underscore ( _ )<br>
+        2. Cannot start with a digit — <span class="badge red">1name ✗</span> <span class="badge green">name1 ✓</span><br>
+        3. Cannot use special characters (+, -, *, /, @, !, %, ^, &, (, ), #)<br>
+        4. Case-sensitive — <strong>Number ≠ number</strong><br>
+        5. Cannot be a reserved keyword like char, float, int, etc.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="uml">
+    <div class="section-header">
+      <span class="section-number">Lecture 1</span>
+      <h2>UML Class Diagram</h2>
+    </div>
+    <div class="explanation">
+      <strong>UML (Unified Modeling Language)</strong> provides a standard method for graphically depicting an OOP system. The design phase comes before writing code.
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">UML Format</span></div>
+<pre><span class="cm">┌──────────────────────────────┐
+│          Rectangle            │  ← Class Name
+├──────────────────────────────┤
+│  - width  : double            │  ← Private (-)
+│  - length : double            │
+├──────────────────────────────┤
+│  + setWidth(w : double): bool │  ← Public (+)
+│  + setLength(l : double): bool│
+│  + getWidth() : double        │
+│  + getLength() : double       │
+│  + getArea() : double         │
+└──────────────────────────────┘</span></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- DAY 1 -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section" id="getset">
+    <div class="section-header">
+      <span class="section-number">Day 1</span>
+      <h2>Getter &amp; Setter</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">getter = accessor</div>
+        <h3>int getId()</h3>
+        <p>Returns a private data member. Does NOT modify data. Used to READ values from outside the class.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">setter = mutator</div>
+        <h3>void setId(int x)</h3>
+        <p>Modifies a private data member. Used to WRITE/UPDATE values from outside the class.</p>
+      </div>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">Student.h</span></div>
+<pre><span class="kw">class</span> <span class="type">Student</span> {
+<span class="kw">private:</span>
+    <span class="type">int</span> id;
+    <span class="type">string</span> name;
+<span class="kw">public:</span>
+    <span class="fn">Student</span>(<span class="type">int</span> x, <span class="type">string</span> n) {
+        id = x;
+        name = n;
+    }
+    <span class="kw">void</span> <span class="fn">setId</span>(<span class="type">int</span> x)      { id = x;       }  <span class="cm">// setter</span>
+    <span class="kw">void</span> <span class="fn">setName</span>(<span class="type">string</span> n) { name = n;     }  <span class="cm">// setter</span>
+    <span class="type">int</span>  <span class="fn">getId</span>()            { <span class="kw">return</span> id;    }  <span class="cm">// getter</span>
+    <span class="type">string</span> <span class="fn">getName</span>()       { <span class="kw">return</span> name;  }  <span class="cm">// getter</span>
+};</pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- DAY 2 -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section" id="constructor">
+    <div class="section-header">
+      <span class="section-number">Day 2</span>
+      <h2>Constructor</h2>
+    </div>
+    <div class="explanation">
+      A <strong>constructor</strong> is a special function that runs automatically when an object is created. It has the same name as the class and no return type.
+    </div>
+    <div class="diff">
+      <div class="diff-block">
+        <div class="diff-header bad">Regular Constructor</div>
+        <pre><span class="fn">Demo</span>(<span class="type">int</span> val) {
+    x = val;
+}</pre>
+      </div>
+      <div class="diff-block">
+        <div class="diff-header good">With Initializer List</div>
+        <pre><span class="fn">Demo</span>(<span class="type">int</span> val) : <span class="fn">x</span>(val) {}
+<span class="cm">// Same result, shorter!</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="initializer">
+    <div class="section-header">
+      <span class="section-number">Day 2</span>
+      <h2>Initializer List</h2>
+    </div>
+    <div class="explanation">
+      Instead of assigning variables inside the constructor body using <strong>this->x = x</strong>, write them after <strong>:</strong> before the body. Faster because initialization happens directly.
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">initializer_list.cpp</span></div>
+<pre><span class="cm">// Pattern:</span>
+<span class="fn">ConstructorName</span>(params) : <span class="fn">var1</span>(val1), <span class="fn">var2</span>(val2) {}
+
+<span class="cm">// Example:</span>
+<span class="kw">class</span> <span class="type">Point</span> {
+<span class="kw">private:</span>
+    <span class="type">int</span> x, y;
+<span class="kw">public:</span>
+    <span class="cm">// Without initializer list:</span>
+    <span class="fn">Point</span>(<span class="type">int</span> x, <span class="type">int</span> y) {
+        <span class="kw">this</span>->x = x;
+        <span class="kw">this</span>->y = y;
+    }
+    <span class="cm">// With initializer list (same result):</span>
+    <span class="fn">Point</span>(<span class="type">int</span> x, <span class="type">int</span> y) : <span class="fn">x</span>(x), <span class="fn">y</span>(y) {}
+};</pre>
+    </div>
+  </section>
+
+  <section class="section" id="inline">
+    <div class="section-header">
+      <span class="section-number">Day 2</span>
+      <h2>Inline Functions</h2>
+    </div>
+    <div class="explanation">
+      A <strong>Regular Function</strong> causes a jump in memory to the function location and back. An <strong>Inline Function</strong> has its code copied directly at the call site — no jump, faster execution but larger code size.
+    </div>
+    <table class="ref-table">
+      <tr><th></th><th>Regular</th><th>Inline</th></tr>
+      <tr><td>How it works</td><td>Jump to function and return</td><td>Code copied inline</td></tr>
+      <tr><td>Speed</td><td>Slower</td><td>Faster</td></tr>
+      <tr><td>Memory</td><td>Smaller</td><td>Larger</td></tr>
+      <tr><td>Keyword</td><td>none</td><td>inline</td></tr>
+    </table>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">inline.cpp</span></div>
+<pre><span class="cm">// Regular function</span>
+<span class="kw">void</span> <span class="fn">print</span>() { cout &lt;&lt; <span class="str">"hi\n"</span>; }
+
+<span class="cm">// Inline function</span>
+<span class="kw">inline void</span> <span class="fn">print2</span>() { cout &lt;&lt; <span class="str">"hi\n"</span>; }
+
+<span class="cm">// Inside class = auto inline (no keyword needed)</span>
+<span class="kw">class</span> <span class="type">Demo</span> {
+<span class="kw">public:</span>
+    <span class="kw">void</span> <span class="fn">fun</span>() { cout &lt;&lt; <span class="str">"hi"</span>; } <span class="cm">// auto inline</span>
+};
+
+<span class="cm">// Outside class = must write inline</span>
+<span class="kw">class</span> <span class="type">Demo</span> {
+<span class="kw">public:</span>
+    <span class="kw">void</span> <span class="fn">fun</span>();
+};
+<span class="kw">inline void</span> <span class="type">Demo</span>::<span class="fn">fun</span>() { cout &lt;&lt; <span class="str">"hi"</span>; }</pre>
+    </div>
+  </section>
+
+  <section class="section" id="memory-objects">
+    <div class="section-header">
+      <span class="section-number">Day 2</span>
+      <h2>Object Memory Addresses</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">object_memory.cpp</span></div>
+<pre><span class="type">Demo</span> obj1(<span class="num">10</span>), obj2(<span class="num">20</span>);
+
+cout &lt;&lt; <span class="str">"obj1 address: "</span>  &lt;&lt; &amp;obj1;          <span class="cm">// e.g. 0x61fe4c</span>
+cout &lt;&lt; <span class="str">"obj2 address: "</span>  &lt;&lt; &amp;obj2;          <span class="cm">// e.g. 0x61fe48 (different)</span>
+cout &lt;&lt; <span class="str">"x of obj1: "</span>     &lt;&lt; &amp;obj1.x;        <span class="cm">// same as obj1 address</span>
+cout &lt;&lt; <span class="str">"fun address: "</span>   &lt;&lt; (<span class="kw">void</span>*)&amp;<span class="type">Demo</span>::<span class="fn">fun</span>; <span class="cm">// SAME for obj1 and obj2!</span>
+
+<span class="cm">// KEY: Each object has its own DATA
+//      But ALL objects share the SAME function code</span></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- DAY 3 -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section" id="this">
+    <div class="section-header">
+      <span class="section-number">Day 3</span>
+      <h2>this Pointer</h2>
+    </div>
+    <div class="explanation">
+      <strong>this</strong> is an automatic pointer that points to the current object being operated on. Used when parameter names clash with member variable names.
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">this_pointer.cpp</span></div>
+<pre><span class="kw">class</span> <span class="type">Student</span> {
+<span class="kw">private:</span>
+    <span class="type">int</span> id;       <span class="cm">// class variable</span>
+    <span class="type">string</span> name;  <span class="cm">// class variable</span>
+<span class="kw">public:</span>
+    <span class="fn">Student</span>(<span class="type">int</span> id, <span class="type">string</span> name) {  <span class="cm">// same names as class variables!</span>
+        <span class="kw">this</span>->id   = id;    <span class="cm">// this->id   = class variable</span>
+        <span class="kw">this</span>->name = name;  <span class="cm">// id on right = parameter</span>
+    }
+    <span class="kw">void</span> <span class="fn">setId</span>(<span class="type">int</span> id)          { <span class="kw">this</span>->id = id;     }
+    <span class="kw">void</span> <span class="fn">setName</span>(<span class="type">string</span> name)   { <span class="kw">this</span>->name = name; }
+};
+
+<span class="cm">// this->x  equals  (*this).x
+// Address from main:   cout &lt;&lt; &amp;s1;
+// Address from class:  cout &lt;&lt; this;
+// If NOT using this -> must use & in main</span></pre>
+    </div>
+    <table class="ref-table">
+      <tr><th>Expression</th><th>Meaning</th><th>Where</th></tr>
+      <tr><td>this</td><td>Address of current object</td><td>Inside class</td></tr>
+      <tr><td>*this</td><td>The object itself</td><td>Inside class</td></tr>
+      <tr><td>this->id</td><td>Class variable id</td><td>Inside class</td></tr>
+      <tr><td>&amp;s1</td><td>Address of object s1</td><td>main / outside</td></tr>
+    </table>
+  </section>
+
+  <section class="section" id="pointers">
+    <div class="section-header">
+      <span class="section-number">Day 3</span>
+      <h2>Pointers</h2>
+    </div>
+    <div class="explanation">
+      A <strong>pointer</strong> is a variable that stores the memory address of another variable. The pointer itself lives in the Stack. The value it points to can be in the Heap (if created with new).
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">pointers.cpp</span></div>
+<pre><span class="type">int</span>* x = <span class="kw">new</span> <span class="type">int</span>(<span class="num">5</span>);   <span class="cm">// OR: int* x = new int(); *x = 5;</span>
+
+cout &lt;&lt; x;    <span class="cm">// prints address e.g. 0x6e4f2a</span>
+cout &lt;&lt; *x;   <span class="cm">// prints value = 5</span>
+
+*x = <span class="num">7</span>;
+cout &lt;&lt; *x;   <span class="cm">// prints 7</span>
+
+<span class="type">int</span>  y = <span class="num">1</span>;
+<span class="type">int</span>* z = &amp;y;  <span class="cm">// z points to y (no new needed)</span>
+cout &lt;&lt; y;    <span class="cm">// 1</span>
+cout &lt;&lt; *z;   <span class="cm">// 1</span>
+
+<span class="kw">delete</span> x;     <span class="cm">// must delete only what was created with new!</span>
+<span class="cm">// delete z;   ← WRONG! z was not created with new</span></pre>
+    </div>
+    <table class="ref-table">
+      <tr><th>Expression</th><th>Meaning</th></tr>
+      <tr><td>int* x</td><td>Declares a pointer to int</td></tr>
+      <tr><td>new int(5)</td><td>Allocates memory in Heap with value 5</td></tr>
+      <tr><td>x</td><td>The address stored in the pointer</td></tr>
+      <tr><td>*x</td><td>The value at that address (dereference)</td></tr>
+      <tr><td>&amp;y</td><td>The address of variable y</td></tr>
+      <tr><td>delete x</td><td>Frees memory allocated with new</td></tr>
+    </table>
+  </section>
+
+  <section class="section" id="pointer-functions">
+    <div class="section-header">
+      <span class="section-number">Day 3</span>
+      <h2>Pointers in Functions</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">pointer_functions.cpp</span></div>
+<pre><span class="kw">void</span> <span class="fn">fun1</span>(<span class="type">int</span>* x) { *x = <span class="num">8</span>; }  <span class="cm">// changes ORIGINAL</span>
+<span class="kw">void</span> <span class="fn">fun2</span>(<span class="type">int</span>  x) {  x = <span class="num">8</span>; }  <span class="cm">// changes COPY only</span>
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="type">int</span>* x = <span class="kw">new</span> <span class="type">int</span>(<span class="num">5</span>);
+    <span class="fn">fun1</span>(x);
+    cout &lt;&lt; *x;   <span class="cm">// 8 ← changed!</span>
+
+    <span class="type">int</span> f = <span class="num">5</span>;
+    <span class="fn">fun1</span>(&amp;f);     <span class="cm">// pass address of regular variable</span>
+    cout &lt;&lt; f;    <span class="cm">// 8 ← changed!</span>
+
+    <span class="type">int</span> y = <span class="num">5</span>;
+    <span class="fn">fun2</span>(y);
+    cout &lt;&lt; y;    <span class="cm">// 5 ← NOT changed!</span>
+
+    <span class="kw">delete</span> x;
+}</pre>
+    </div>
+    <table class="ref-table">
+      <tr><th>Method</th><th>Parameter</th><th>Changes Original?</th></tr>
+      <tr><td>int* x = new int(5) then fun1(x)</td><td>Heap pointer</td><td><span class="badge green">Yes ✓</span></td></tr>
+      <tr><td>int f = 5 then fun1(&amp;f)</td><td>Address of variable</td><td><span class="badge green">Yes ✓</span></td></tr>
+      <tr><td>int y = 5 then fun2(y)</td><td>Value copy</td><td><span class="badge red">No ✗</span></td></tr>
+    </table>
+  </section>
+
+  <section class="section" id="overloading">
+    <div class="section-header">
+      <span class="section-number">Day 3</span>
+      <h2>Function Overloading</h2>
+    </div>
+    <div class="explanation">
+      <strong>Function Overloading</strong> allows multiple functions with the same name as long as their parameters differ in type or count. The function does not accept any data type that is not matching its parameter type.
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">overloading.cpp</span></div>
+<pre><span class="kw">void</span> <span class="fn">fun</span>(<span class="type">int</span>* x) { *x = <span class="num">8</span>; }  <span class="cm">// accepts pointer</span>
+<span class="kw">void</span> <span class="fn">fun</span>(<span class="type">int</span>  x) {  x = <span class="num">8</span>; }  <span class="cm">// accepts value — different parameter type</span>
+
+<span class="cm">// ✓ Valid overloading — parameter types differ
+// ✗ Invalid — same name AND same parameter type → Compile Error!</span></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- MEMORY LAYOUT -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section" id="memory-layout">
+    <div class="section-header">
+      <span class="section-number">Memory</span>
+      <h2>Memory Layout in C++</h2>
+    </div>
+    <div class="memory-diagram">
+      <div class="mem-row mem-header">
+        <div class="mem-name">Region</div>
+        <div class="mem-content">Contains</div>
+        <div class="mem-who">Managed by</div>
+      </div>
+      <div class="mem-row mem-heap">
+        <div class="mem-name">Heap</div>
+        <div class="mem-content">Dynamic Memory — new / delete (Pointers)<br><span style="color:#4b5563;font-size:0.75rem">Grows downward · Very large (limited by RAM)</span></div>
+        <div class="mem-who">Developer<br><span style="color:#4b5563;font-size:0.72rem">Run-time</span></div>
+      </div>
+      <div class="mem-row mem-stack">
+        <div class="mem-name">Stack</div>
+        <div class="mem-content">Local Variables + Function Calls + Parameters<br><span style="color:#4b5563;font-size:0.75rem">Grows upward · 1MB–8MB (1MB on Windows)</span></div>
+        <div class="mem-who">Compiler<br><span style="color:#4b5563;font-size:0.72rem">Compile-time</span></div>
+      </div>
+      <div class="mem-row mem-global">
+        <div class="mem-name">Global</div>
+        <div class="mem-content">Global Variables + Static Variables<br><span style="color:#4b5563;font-size:0.75rem">Lives entire program duration</span></div>
+        <div class="mem-who">Compiler<br><span style="color:#4b5563;font-size:0.72rem">Compile-time</span></div>
+      </div>
+      <div class="mem-row mem-code">
+        <div class="mem-name">Program Code</div>
+        <div class="mem-content">Binary Code — Machine Code (0/1)<br><span style="color:#4b5563;font-size:0.75rem">The compiled program itself</span></div>
+        <div class="mem-who">Compiler<br><span style="color:#4b5563;font-size:0.72rem">Compile-time</span></div>
+      </div>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">memory_example.cpp</span></div>
+<pre><span class="type">int</span> x = <span class="num">1</span>;              <span class="cm">// Global Variable → Global Segment</span>
+
+<span class="kw">void</span> <span class="fn">fun</span>(<span class="type">int</span> m) {
+    <span class="kw">static</span> <span class="type">int</span> s = <span class="num">7</span>;   <span class="cm">// Static Variable → Global Segment</span>
+    <span class="type">int</span> v = <span class="num">2</span>;           <span class="cm">// Local Variable → Stack</span>
+    <span class="type">int</span> h = m;           <span class="cm">// Local Variable → Stack</span>
+}
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="fn">fun</span>(<span class="num">5</span>);              <span class="cm">// Function Call → Stack</span>
+    <span class="type">int</span>* p  = <span class="kw">new</span> <span class="type">int</span>;      <span class="cm">// p in Stack → value in Heap (0x123)</span>
+    <span class="type">int</span>* p2 = <span class="kw">new</span> <span class="type">int</span>(<span class="num">5</span>);  <span class="cm">// p2 in Stack → value in Heap (0x127)</span>
+    <span class="kw">delete</span> p;
+    <span class="kw">delete</span> p2;
+}</pre>
+    </div>
+  </section>
+
+  <section class="section" id="variable-types">
+    <div class="section-header">
+      <span class="section-number">Memory</span>
+      <h2>Variable Types in Memory</h2>
+    </div>
+    <table class="ref-table">
+      <tr><th>Variable Type</th><th>Memory Region</th><th>Lifetime</th><th>Notes</th></tr>
+      <tr><td>Global Variables</td><td><span class="badge yellow">Global Segment</span></td><td>Entire program</td><td>Defined outside any function</td></tr>
+      <tr><td>Static Variables</td><td><span class="badge yellow">Global Segment</span></td><td>Entire program</td><td>Even if declared inside a function or class</td></tr>
+      <tr><td>Local Variables</td><td><span class="badge purple">Stack</span></td><td>Inside function only</td><td>Automatically cleaned up</td></tr>
+      <tr><td>Function Parameters</td><td><span class="badge purple">Stack</span></td><td>During function execution</td><td>Includes passed-by-value and references</td></tr>
+      <tr><td>Local Arrays e.g. int a[100]</td><td><span class="badge purple">Stack</span></td><td>During function execution</td><td>Can cause Stack Overflow if too large</td></tr>
+      <tr><td>Dynamically Allocated (new)</td><td><span class="badge green">Heap</span></td><td>Until delete is called</td><td>You manage the lifetime manually</td></tr>
+      <tr><td>Class Members</td><td><span class="badge blue">Heap or Stack</span></td><td>Depends on object</td><td>If object is on heap → members are on heap</td></tr>
+    </table>
+  </section>
+
+  <section class="section" id="stack-overflow">
+    <div class="section-header">
+      <span class="section-number">Memory</span>
+      <h2>Stack Overflow</h2>
+    </div>
+    <div class="explanation">
+      The Stack has a fixed size. On Windows it is <strong>1MB</strong>. If you exceed this size, you get a <strong>Stack Overflow</strong> error.
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">stack_overflow.cpp</span></div>
+<pre><span class="cm">// Stack = 1MB on Windows
+// 1MB = 1,048,576 bytes
+// 1,048,576 ÷ 4 = 262,144 int maximum</span>
+
+<span class="type">int</span> x[<span class="num">262144</span>];   <span class="cm">// reaching limit ⚠️</span>
+<span class="type">int</span> x[<span class="num">262145</span>];   <span class="cm">// Stack Overflow! 💥</span>
+
+<span class="cm">// Solution: use Heap (Dynamic Memory)</span>
+<span class="type">int</span>* x = <span class="kw">new</span> <span class="type">int</span>[<span class="num">1000000</span>];  <span class="cm">// ✓ Heap — limited by total RAM</span>
+<span class="kw">delete</span>[] x;</pre>
+    </div>
+  </section>
+
+  <section class="section" id="static-global">
+    <div class="section-header">
+      <span class="section-number">Memory</span>
+      <h2>Local vs Global vs Static</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">variable_types.cpp</span></div>
+<pre><span class="type">int</span> global = <span class="num">1</span>;        <span class="cm">// Global — accessible anywhere, lives entire program</span>
+
+<span class="kw">void</span> <span class="fn">fun</span>() {
+    <span class="kw">static</span> <span class="type">int</span> s = <span class="num">7</span>;  <span class="cm">// Static — created once, remembers value between calls</span>
+    <span class="type">int</span> local = <span class="num">2</span>;     <span class="cm">// Local  — created each call, reset each call</span>
+
+    global++;  s++;  local++;
+    cout &lt;&lt; global &lt;&lt; <span class="str">" "</span> &lt;&lt; s &lt;&lt; <span class="str">" "</span> &lt;&lt; local;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="fn">fun</span>();  <span class="cm">// global=2  s=8   local=3</span>
+    <span class="fn">fun</span>();  <span class="cm">// global=3  s=9   local=3  ← local resets!</span>
+    <span class="fn">fun</span>();  <span class="cm">// global=4  s=10  local=3</span>
+}</pre>
+    </div>
+    <table class="ref-table">
+      <tr><th></th><th>Local</th><th>Static</th><th>Global</th></tr>
+      <tr><td>Where defined</td><td>Inside function</td><td>Inside function</td><td>Outside all functions</td></tr>
+      <tr><td>Who can access</td><td>Its function only</td><td>Its function only</td><td>Any function</td></tr>
+      <tr><td>Remembers value</td><td><span class="badge red">No ✗</span></td><td><span class="badge green">Yes ✓</span></td><td><span class="badge green">Yes ✓</span></td></tr>
+      <tr><td>Memory location</td><td>Stack</td><td>Global Segment</td><td>Global Segment</td></tr>
+      <tr><td>Lifetime</td><td>Function duration</td><td>Entire program</td><td>Entire program</td></tr>
+    </table>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- DAY 4 -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section" id="destructor">
+    <div class="section-header">
+      <span class="section-number">Day 4</span>
+      <h2>Constructor vs Destructor</h2>
+    </div>
+    <table class="ref-table">
+      <tr><th></th><th>Constructor</th><th>Destructor</th></tr>
+      <tr><td>Symbol</td><td>ClassName()</td><td>~ClassName()</td></tr>
+      <tr><td>Runs when</td><td>Object is created</td><td>Object is destroyed</td></tr>
+      <tr><td>Purpose</td><td>Initialize the object</td><td>Clean up memory</td></tr>
+      <tr><td>Count</td><td>Can have multiple</td><td>Only ONE</td></tr>
+    </table>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">creator.h</span></div>
+<pre><span class="kw">class</span> <span class="type">Creator</span> {
+<span class="kw">private:</span>
+    <span class="type">int</span> num;
+    <span class="type">string</span> message;
+<span class="kw">public:</span>
+    <span class="fn">Creator</span>(<span class="type">int</span> num, <span class="type">string</span> message) {
+        <span class="kw">this</span>->num = num;
+        <span class="kw">this</span>->message = message;
+        cout &lt;&lt; <span class="str">"Object {"</span> &lt;&lt; num &lt;&lt; <span class="str">"}  Constructor run {"</span> &lt;&lt; message &lt;&lt; <span class="str">"}\n"</span>;
+    }
+    ~<span class="fn">Creator</span>() {
+        cout &lt;&lt; <span class="str">"Object {"</span> &lt;&lt; num &lt;&lt; <span class="str">"}  ~Destructor run {"</span> &lt;&lt; message &lt;&lt; <span class="str">"}\n"</span>;
+    }
+};</pre>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">main.cpp — Order of Execution</span></div>
+<pre><span class="kw">void</span> <span class="fn">test</span>() {
+    <span class="type">Creator</span> s6(<span class="num">6</span>, <span class="str">"from test"</span>);   <span class="cm">// Constructor s6</span>
+    <span class="type">Creator</span> s7(<span class="num">7</span>, <span class="str">"from test"</span>);   <span class="cm">// Constructor s7</span>
+}   <span class="cm">// Destructor s7 then s6 (LIFO!)</span>
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="type">Creator</span> s1(<span class="num">1</span>, <span class="str">"main"</span>);   <span class="cm">// Constructor s1</span>
+    <span class="type">Creator</span> s2(<span class="num">2</span>, <span class="str">"main"</span>);   <span class="cm">// Constructor s2</span>
+    <span class="fn">test</span>();
+    <span class="type">Creator</span>* s3 = <span class="kw">new</span> <span class="type">Creator</span>(<span class="num">3</span>, <span class="str">"dynamic"</span>);
+    <span class="kw">delete</span> s3;             <span class="cm">// Destructor s3 immediately</span>
+    <span class="type">Creator</span> s4(<span class="num">4</span>, <span class="str">"main"</span>);
+    <span class="type">Creator</span> s5(<span class="num">5</span>, <span class="str">"main"</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+    <span class="cm">// Destructor s5, s4, s2, s1 (LIFO)</span>
+}</pre>
+    </div>
+    <div class="explanation">
+      <strong>LIFO = Last In First Out</strong> — Stack objects are destroyed in reverse order of creation. Dynamic (Heap) objects are destroyed only when you call delete.
+    </div>
+  </section>
+
+  <section class="section" id="static-const">
+    <div class="section-header">
+      <span class="section-number">Day 4</span>
+      <h2>Static Const Member</h2>
+    </div>
+    <div class="explanation">
+      <strong>static</strong> = shared by all objects (not per-object) · <strong>const</strong> = never changes · Used instead of magic numbers so you only change the value in one place.
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">static_const.cpp</span></div>
+<pre><span class="kw">class</span> <span class="type">Student</span> {
+<span class="kw">public:</span>
+    <span class="kw">static const</span> <span class="type">int</span> SIZE = <span class="num">2</span>;   <span class="cm">// in public so accessible from outside</span>
+<span class="kw">private:</span>
+    <span class="type">string</span> subjects[SIZE];        <span class="cm">// uses SIZE</span>
+<span class="kw">public:</span>
+    <span class="fn">Student</span>(<span class="type">int</span> id, <span class="type">string</span> name, <span class="type">string</span>* subjects) {
+        <span class="kw">for</span>(<span class="type">int</span> i=<span class="num">0</span>; i&lt;SIZE; i++)
+            <span class="kw">this</span>->subjects[i] = subjects[i];
+    }
+};
+
+<span class="cm">// Two ways to access:</span>
+cout &lt;&lt; s1.SIZE;          <span class="cm">// via object</span>
+cout &lt;&lt; <span class="type">Student</span>::SIZE;   <span class="cm">// via class (preferred) — :: is Scope Resolution Operator</span></pre>
+    </div>
+  </section>
+
+  <section class="section" id="dynamic-array">
+    <div class="section-header">
+      <span class="section-number">Day 4</span>
+      <h2>Dynamic Array inside Class</h2>
+    </div>
+    <div class="explanation">
+      Instead of a fixed-size array, use a <strong>pointer</strong> and allocate with <strong>new</strong> in the constructor. This allows each object to have a different size. Always add a <strong>Destructor</strong> to free the memory!
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">Student.h — Dynamic Version</span></div>
+<pre><span class="kw">class</span> <span class="type">Student</span> {
+<span class="kw">private:</span>
+    <span class="type">int</span> id;
+    <span class="type">string</span> name;
+    <span class="type">int</span> SIZE;
+    <span class="type">string</span>* subjects;   <span class="cm">// pointer instead of fixed array</span>
+<span class="kw">public:</span>
+    <span class="fn">Student</span>(<span class="type">int</span> id, <span class="type">string</span> name, <span class="type">int</span> SIZE, <span class="type">string</span>* subjects) {
+        <span class="kw">this</span>->id = id;
+        <span class="kw">this</span>->name = name;
+        <span class="kw">this</span>->SIZE = SIZE;
+        <span class="kw">this</span>->subjects = <span class="kw">new</span> <span class="type">string</span>[SIZE];  <span class="cm">// dynamic allocation in Heap</span>
+        <span class="kw">for</span>(<span class="type">int</span> i=<span class="num">0</span>; i&lt;SIZE; i++)
+            <span class="kw">this</span>->subjects[i] = subjects[i];
+    }
+
+    ~<span class="fn">Student</span>() {
+        <span class="kw">delete</span>[] subjects;   <span class="cm">// MUST delete what was created with new!</span>
+    }
+
+    <span class="kw">void</span> <span class="fn">print</span>() {
+        cout &lt;&lt; <span class="str">"id:"</span> &lt;&lt; id &lt;&lt; endl;
+        cout &lt;&lt; <span class="str">"name:"</span> &lt;&lt; name &lt;&lt; endl;
+        cout &lt;&lt; <span class="str">"subjects: {"</span>;
+        <span class="kw">for</span>(<span class="type">int</span> i=<span class="num">0</span>; i&lt;SIZE; i++) {
+            cout &lt;&lt; subjects[i];
+            <span class="kw">if</span>(i &lt; SIZE-<span class="num">1</span>) cout &lt;&lt; <span class="str">","</span>;
+        }
+        cout &lt;&lt; <span class="str">"}"</span> &lt;&lt; endl;
+    }
+};</pre>
+    </div>
+  </section>
+
+  <section class="section" id="header-guard">
+    <div class="section-header">
+      <span class="section-number">Day 4</span>
+      <h2>Header Guard</h2>
+    </div>
+    <div class="explanation">
+      Prevents a class from being defined more than once when a header file is included in multiple files. Without it you get: <strong>error: redefinition of 'class ...'</strong>
+    </div>
+    <div class="diff">
+      <div class="diff-block">
+        <div class="diff-header good">#pragma once (easier)</div>
+        <pre><span class="kw">#pragma once</span>
+<span class="cm">// just one line at the top!</span>
+<span class="kw">#include</span> <span class="str">&lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="type">Student</span> { ... };</pre>
+      </div>
+      <div class="diff-block">
+        <div class="diff-header good">#ifndef (traditional)</div>
+        <pre><span class="kw">#ifndef</span> STUDENT_H_INCLUDED
+<span class="kw">#define</span> STUDENT_H_INCLUDED
+<span class="kw">#include</span> <span class="str">&lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="type">Student</span> { ... };
+<span class="kw">#endif</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="default-params">
+    <div class="section-header">
+      <span class="section-number">Day 4</span>
+      <h2>Default Parameters</h2>
+    </div>
+    <div class="explanation">
+      You can give parameters default values. If the caller doesn't provide a value, the default is used.
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">default_params.cpp</span></div>
+<pre><span class="kw">class</span> <span class="type">Point</span> {
+<span class="kw">public:</span>
+    <span class="fn">Point</span>(<span class="type">int</span> x=<span class="num">0</span>, <span class="type">int</span> y=<span class="num">0</span>) : <span class="fn">x</span>(x), <span class="fn">y</span>(y) {}
+};
+
+<span class="type">Point</span> p1;         <span class="cm">// x=0, y=0 (defaults used)</span>
+<span class="type">Point</span> p2(<span class="num">5</span>);      <span class="cm">// x=5, y=0 (y uses default)</span>
+<span class="type">Point</span> p3(<span class="num">5</span>,<span class="num">3</span>);    <span class="cm">// x=5, y=3</span></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- STUDENT CLASS VERSIONS -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section" id="student-v1">
+    <div class="section-header">
+      <span class="section-number">Student Class</span>
+      <h2>Version 1 — Fixed Size Array</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">Student.h — Version 1</span></div>
+<pre><span class="kw">#pragma once</span>
+<span class="kw">#include</span> <span class="str">&lt;string&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> <span class="type">Student</span> {
+<span class="kw">public:</span>
+    <span class="kw">static const</span> <span class="type">int</span> SIZE = <span class="num">2</span>;   <span class="cm">// fixed size, public for outside access</span>
+<span class="kw">private:</span>
+    <span class="type">int</span> id;
+    <span class="type">string</span> name;
+    <span class="type">string</span> subjects[SIZE];
+<span class="kw">public:</span>
+    <span class="fn">Student</span>(<span class="type">int</span> id, <span class="type">string</span> name, <span class="type">string</span>* subjects) {
+        <span class="kw">this</span>->id = id;
+        <span class="kw">this</span>->name = name;
+        <span class="kw">for</span>(<span class="type">int</span> i=<span class="num">0</span>; i&lt;SIZE; i++)
+            <span class="kw">this</span>->subjects[i] = subjects[i];
+    }
+    <span class="kw">void</span> <span class="fn">print</span>() {
+        cout &lt;&lt; <span class="str">"id:"</span> &lt;&lt; id &lt;&lt; endl;
+        cout &lt;&lt; <span class="str">"name:"</span> &lt;&lt; name &lt;&lt; endl;
+        cout &lt;&lt; <span class="str">"subjects: {"</span>;
+        <span class="kw">for</span>(<span class="type">int</span> i=<span class="num">0</span>; i&lt;SIZE; i++) {
+            cout &lt;&lt; subjects[i];
+            <span class="kw">if</span>(i &lt; SIZE-<span class="num">1</span>) cout &lt;&lt; <span class="str">" , "</span>;
+        }
+        cout &lt;&lt; <span class="str">"}"</span> &lt;&lt; endl;
+    }
+};</pre>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">main.cpp — Version 1</span></div>
+<pre><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;string&gt;</span>
+<span class="kw">#include</span> <span class="str">"Student.h"</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="type">string</span> arr[] = {<span class="str">"Math"</span>, <span class="str">"Science"</span>};
+    <span class="type">Student</span> s1(<span class="num">1</span>, <span class="str">"Ahmed"</span>, arr);
+    s1.<span class="fn">print</span>();
+
+    cout &lt;&lt; s1.SIZE &lt;&lt; endl;          <span class="cm">// via object</span>
+    cout &lt;&lt; <span class="type">Student</span>::SIZE &lt;&lt; endl;   <span class="cm">// via class (preferred)</span>
+}</pre>
+    </div>
+  </section>
+
+  <section class="section" id="student-v2">
+    <div class="section-header">
+      <span class="section-number">Student Class</span>
+      <h2>Version 2 — Dynamic Size Array</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><span class="code-title">main.cpp — Version 2 with user input</span></div>
+<pre><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;vector&gt;</span>
+<span class="kw">#include</span> <span class="str">"Student.h"</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    vector&lt;<span class="type">Student</span>*&gt; students;
+    <span class="type">char</span> choice;
+
+    <span class="kw">do</span> {
+        <span class="type">int</span> id, size;
+        <span class="type">string</span> name;
+
+        cout &lt;&lt; <span class="str">"Enter id: "</span>;      cin &gt;&gt; id;
+        cin.<span class="fn">ignore</span>();
+        cout &lt;&lt; <span class="str">"Enter name: "</span>;    <span class="fn">getline</span>(cin, name);
+        cout &lt;&lt; <span class="str">"Enter num subjects: "</span>; cin &gt;&gt; size;
+        cin.<span class="fn">ignore</span>();
+
+        <span class="type">string</span>* arr = <span class="kw">new</span> <span class="type">string</span>[size];
+        <span class="kw">for</span>(<span class="type">int</span> i=<span class="num">0</span>; i&lt;size; i++) {
+            cout &lt;&lt; <span class="str">"Subject "</span> &lt;&lt; i+<span class="num">1</span> &lt;&lt; <span class="str">": "</span>;
+            <span class="fn">getline</span>(cin, arr[i]);
+        }
+        students.<span class="fn">push_back</span>(<span class="kw">new</span> <span class="type">Student</span>(id, name, size, arr));
+        <span class="kw">delete</span>[] arr;
+
+        cout &lt;&lt; <span class="str">"Add another? (y/n): "</span>; cin &gt;&gt; choice; cin.<span class="fn">ignore</span>();
+    } <span class="kw">while</span>(choice == <span class="str">'y'</span> || choice == <span class="str">'Y'</span>);
+
+    cout &lt;&lt; <span class="str">"\n===== All Students =====\n"</span>;
+    <span class="kw">for</span>(<span class="type">int</span> i=<span class="num">0</span>; i&lt;students.<span class="fn">size</span>(); i++) {
+        students[i]-&gt;<span class="fn">print</span>();
+        cout &lt;&lt; <span class="str">"------------------------\n"</span>;
+    }
+    <span class="kw">for</span>(<span class="type">int</span> i=<span class="num">0</span>; i&lt;students.<span class="fn">size</span>(); i++)
+        <span class="kw">delete</span> students[i];
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
